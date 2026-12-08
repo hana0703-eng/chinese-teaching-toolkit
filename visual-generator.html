@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞圖像與影片生成器</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  padding: 30px 15px;
+  color: #263445;
+}
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+}
+h1 { color: #315d83; }
+label {
+  display: block;
+  margin-top: 18px;
+  font-weight: bold;
+}
+input, textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  margin-top: 7px;
+  border: 1px solid #ccd3dc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+textarea { min-height: 90px; }
+button {
+  margin-top: 18px;
+  margin-right: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #315d83;
+  color: white;
+  cursor: pointer;
+  font-size: 15px;
+}
+.result {
+  white-space: pre-wrap;
+  background: #f3f5f9;
+  padding: 18px;
+  margin-top: 15px;
+  border-radius: 8px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>生詞圖像與影片生成器</h1>
+<p>將華語生詞轉換成 AI 圖像與影片生成提示詞。</p>
+
+<label>華語生詞</label>
+<input id="word" placeholder="例如：搭帳篷">
+
+<label>英文意思</label>
+<input id="meaning" placeholder="例如：Pitch a tent">
+
+<label>教學程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>視覺情境</label>
+<select id="scene">
+<option>日常生活</option>
+<option>學校生活</option>
+<option>旅行與戶外活動</option>
+<option>職場情境</option>
+<option>文化活動</option>
+<option>自由設定</option>
+</select>
+
+<label>人物與場景補充</label>
+<textarea id="detail" placeholder="例如：兩位年輕人在森林營地搭建帳篷，旁邊有背包。"></textarea>
+
+<label>視覺風格</label>
+<select id="style">
+<option>寫實攝影風格</option>
+<option>教育插畫風格</option>
+<option>兒童繪本風格</option>
+<option>3D 動畫風格</option>
+<option>簡潔扁平化設計</option>
+</select>
+
+<label>影片長度</label>
+<select id="duration">
+<option>5 秒</option>
+<option>10 秒</option>
+<option>15 秒</option>
+</select>
+
+<button onclick="generateImage()">產生 Image Prompt</button>
+<button onclick="generateVideo()">產生 Video Prompt</button>
+
+<h3>Image Prompt</h3>
+<div id="imageResult" class="result">圖像提示詞會顯示在這裡。</div>
+<button onclick="copyText('imageResult')">複製 Image Prompt</button>
+
+<h3>Video Prompt</h3>
+<div id="videoResult" class="result">影片提示詞會顯示在這裡。</div>
+<button onclick="copyText('videoResult')">複製 Video Prompt</button>
+
+</div>
+
+<script>
+function getData() {
+  return {
+    word: document.getElementById("word").value.trim(),
+    meaning: document.getElementById("meaning").value.trim(),
+    level: document.getElementById("level").value,
+    scene: document.getElementById("scene").value,
+    detail: document.getElementById("detail").value.trim(),
+    style: document.getElementById("style").value,
+    duration: document.getElementById("duration").value
+  };
+}
+
+function generateImage() {
+  const d = getData();
+
+  if (!d.word) {
+    alert("請輸入華語生詞！");
+    return;
+  }
+
+  const prompt = `Create an educational vocabulary illustration.
+
+Chinese vocabulary: ${d.word}
+English meaning: ${d.meaning || "Please infer the most common meaning"}
+Learner level: ${d.level}
+Context: ${d.scene}
+Visual style: ${d.style}
+
+Scene description:
+${d.detail || "Create a clear and natural everyday situation that demonstrates the vocabulary meaning."}
+
+Requirements:
+1. Clearly demonstrate the meaning of the Chinese vocabulary.
+2. Show the action or object in a recognizable context.
+3. Use culturally appropriate and realistic details.
+4. Keep the composition simple and easy to understand.
+5. Make the main subject visually prominent.
+6. Avoid distracting background elements.
+7. Suitable for Chinese as a Second Language learners.
+8. Do not include random text, subtitles, or watermarks.
+
+The image should help learners understand the vocabulary through visual context.`;
+
+  document.getElementById("imageResult").textContent = prompt;
+}
+
+function generateVideo() {
+  const d = getData();
+
+  if (!d.word) {
+    alert("請輸入華語生詞！");
+    return;
+  }
+
+  const prompt = `Create a short educational vocabulary video.
+
+Chinese vocabulary: ${d.word}
+English meaning: ${d.meaning || "Please infer the most common meaning"}
+Learner level: ${d.level}
+Context: ${d.scene}
+Visual style: ${d.style}
+Duration: ${d.duration}
+
+Scene description:
+${d.detail || "Show a natural everyday situation that demonstrates the vocabulary meaning."}
+
+Video requirements:
+1. Show the meaning of the vocabulary clearly.
+2. Include a clear beginning, action, and ending.
+3. Use natural human movement and realistic interaction.
+4. Keep the main action easy to observe.
+5. Use a stable camera and clear composition.
+6. Avoid unnecessary scene transitions.
+7. Suitable for Chinese as a Second Language learners.
+8. No random text, subtitles, or watermarks.
+
+The video should help learners understand the vocabulary through visual demonstration.`;
+
+  document.getElementById("videoResult").textContent = prompt;
+}
+
+function copyText(id) {
+  const text = document.getElementById(id).textContent;
+
+  if (text.includes("會顯示在這裡")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("已成功複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字。"));
+}
+</script>
+
+</body>
+</html>
