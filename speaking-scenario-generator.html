@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語口說情境對話工具</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px 16px;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #f3f5fa;
+  color: #263247;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+h1 { color: #344d78; }
+p { line-height: 1.7; color: #68758a; }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd4e0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+textarea { min-height: 100px; }
+button {
+  margin: 20px 8px 0 0;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #496b9d;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #34547f; }
+#result {
+  margin-top: 20px;
+  padding: 18px;
+  min-height: 150px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  background: #f4f7fb;
+  border-radius: 8px;
+  border: 1px solid #dce4ef;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>華語口說情境對話工具</h1>
+<p>依照教學情境與學生程度，設計實用的華語口說對話及互動練習。</p>
+
+<label>一、生活情境</label>
+<select id="scenario">
+<option>餐廳點餐</option>
+<option>購物與議價</option>
+<option>交通與問路</option>
+<option>租屋與居住</option>
+<option>看醫生與身體不適</option>
+<option>旅遊與訂房</option>
+<option>學校與課堂生活</option>
+<option>職場與面試</option>
+<option>朋友聚會</option>
+<option>其他情境</option>
+</select>
+
+<label>二、學生程度</label>
+<select id="level">
+<option>入門級（A1）</option>
+<option>初級（A2）</option>
+<option>中級（B1）</option>
+<option>中高級（B2）</option>
+<option>高級（C1）</option>
+</select>
+
+<label>三、對話人數</label>
+<select id="people">
+<option>兩人對話</option>
+<option>三人對話</option>
+<option>四人小組對話</option>
+</select>
+
+<label>四、角色設定</label>
+<input id="roles" placeholder="例如：顧客與店員、醫生與病人">
+
+<label>五、希望練習的語言功能</label>
+<input id="language" placeholder="例如：詢問價格、表達意見、提出建議">
+
+<label>六、其他教學需求（選填）</label>
+<textarea id="extra" placeholder="例如：對話約10句、加入文化說明、提供替換句型……"></textarea>
+
+<button onclick="generate()">產生口說教材提示詞</button>
+<button onclick="copyResult()" style="background:#638b78;">複製提示詞</button>
+
+<h2>七、生成結果</h2>
+<div id="result">請填寫教學資訊，再按產生提示詞。</div>
+</div>
+
+<script>
+function generate() {
+  const scenario = document.getElementById("scenario").value;
+  const level = document.getElementById("level").value;
+  const people = document.getElementById("people").value;
+  const roles = document.getElementById("roles").value.trim();
+  const language = document.getElementById("language").value.trim();
+  const extra = document.getElementById("extra").value.trim();
+
+  const prompt = `你是一位專業的華語教師與口語教學設計專家。
+
+請設計一套可直接用於華語課堂的情境口說教材。
+
+【生活情境】
+${scenario}
+
+【學生程度】
+${level}
+
+【對話人數】
+${people}
+
+【角色設定】
+${roles || "請依情境安排合適角色"}
+
+【語言功能】
+${language || "請依情境安排適當的溝通功能"}
+
+【其他需求】
+${extra || "無"}
+
+請依照以下架構設計：
+
+一、情境介紹與教學目標
+二、角色背景與溝通任務
+三、實用詞彙（附拼音與英文解釋）
+四、重要句型與例句
+五、完整情境對話
+六、對話理解問題
+七、角色扮演練習
+八、替換詞彙與延伸表達
+九、教師教學建議
+
+【設計原則】
+1. 對話內容須符合學生程度。
+2. 使用自然且符合真實生活的華語。
+3. 不同角色應有明確的溝通目的。
+4. 提供可以實際運用的句型。
+5. 避免不必要的艱深詞彙。
+6. 使用繁體中文說明，漢語拼音須正確。
+
+請以清楚的標題及表格呈現，方便教師直接使用。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+async function copyResult() {
+  const text = document.getElementById("result").textContent;
+  if (text.startsWith("請填寫")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("提示詞已複製！");
+  } catch (e) {
+    alert("複製失敗，請手動選取文字複製。");
+  }
+}
+</script>
+</body>
+</html>
