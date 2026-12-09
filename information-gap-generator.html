@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Information Gap 工作單生成器</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  margin: 0;
+  padding: 30px 20px;
+  color: #263445;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+}
+h1 { color: #315f85; }
+label {
+  display: block;
+  margin-top: 22px;
+  font-weight: bold;
+}
+input, textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+textarea { min-height: 100px; }
+button {
+  background: #315f85;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  margin: 18px 8px 0 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #244766; }
+#result {
+  white-space: pre-wrap;
+  background: #f3f5f9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  line-height: 1.7;
+  min-height: 100px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Information Gap 工作單生成器</h1>
+<p>設計 A、B 雙方資訊不同的華語溝通任務，提升學生互動與口語表達能力。</p>
+
+<label>教學主題</label>
+<input id="topic" placeholder="例如：週末活動、租屋、旅遊、購物">
+
+<label>學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>學生人數</label>
+<select id="students">
+<option>2 人一組</option>
+<option>3 人一組</option>
+<option>4 人一組</option>
+</select>
+
+<label>教學情境與任務</label>
+<textarea id="scenario" placeholder="例如：學生 A 有旅遊日期，學生 B 有交通與住宿資訊，兩人必須討論並安排旅行。"></textarea>
+
+<label>希望練習的語言功能</label>
+<input id="language" placeholder="例如：詢問時間、比較價格、表達意見、提出建議">
+
+<button onclick="generate()">產生工作單提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<h2>生成結果</h2>
+<div id="result">請輸入教學資訊，再按「產生工作單提示詞」。</div>
+
+</div>
+
+<script>
+function generate() {
+  const topic = document.getElementById("topic").value.trim();
+  const level = document.getElementById("level").value;
+  const students = document.getElementById("students").value;
+  const scenario = document.getElementById("scenario").value.trim();
+  const language = document.getElementById("language").value.trim();
+
+  if (!topic) {
+    alert("請輸入教學主題！");
+    return;
+  }
+
+  const prompt = `你是一位專業的華語教師與任務型語言教學設計專家。
+
+請設計一份 Information Gap（資訊差）溝通活動工作單。
+
+【教學主題】
+${topic}
+
+【學生程度】
+${level}
+
+【分組方式】
+${students}
+
+【教學情境與任務】
+${scenario || "請依照教學主題設計合理的生活情境。"}
+
+【語言功能】
+${language || "依照主題設計適當的詢問、回答與溝通句型。"}
+
+請依照以下架構設計：
+
+一、活動名稱與教學目標
+二、活動情境與任務說明
+三、學生 A 工作單
+四、學生 B 工作單
+五、雙方資訊差異說明
+六、必須互相詢問的問題
+七、實用華語句型與詞彙
+八、完成任務的成果檢核表
+九、教師教學流程與時間安排
+十、教師參考答案
+
+【重要設計原則】
+1. A 與 B 必須持有不同但互補的資訊。
+2. 任何一方都不能單獨完成全部任務。
+3. 學生必須透過華語提問、回答及確認資訊。
+4. 依照學生程度控制詞彙與句型難度。
+5. 工作單必須清楚、可直接列印使用。
+6. 不要在學生工作單中直接揭露對方持有的資訊。
+
+請以繁體中文製作，並使用表格呈現 A、B 工作單。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+  const text = document.getElementById("result").textContent;
+
+  if (text === "請輸入教學資訊，再按「產生工作單提示詞」。") {
+    alert("請先產生提示詞！");
+    return;
+  }
+
+  navigator.clipboard.writeText(text)
+    .then(() => alert("提示詞已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
