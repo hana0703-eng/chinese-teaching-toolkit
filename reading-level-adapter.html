@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語閱讀分級與改寫工具</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px 16px;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #f3f5fa;
+  color: #263247;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+h1 { color: #344d78; margin-top: 0; }
+.subtitle { color: #68758a; line-height: 1.7; }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+textarea, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd4e0;
+  border-radius: 8px;
+  font-size: 15px;
+  background: white;
+}
+textarea { min-height: 180px; resize: vertical; }
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #496b9d;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #34547f; }
+#result {
+  margin-top: 20px;
+  padding: 18px;
+  min-height: 150px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  background: #f4f7fb;
+  border-radius: 8px;
+  border: 1px solid #dce4ef;
+}
+.note { color: #778397; font-size: 13px; margin-top: 20px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>華語閱讀分級與改寫工具</h1>
+<p class="subtitle">
+輸入華語文章，設定學生程度與改寫條件，快速產生閱讀文本改寫提示詞，
+協助教師設計符合學習者程度的閱讀教材。
+</p>
+
+<label for="article">一、原始文章</label>
+<textarea id="article" placeholder="請在此貼上需要分級或改寫的華語文章……"></textarea>
+
+<label for="level">二、學生華語程度</label>
+<select id="level">
+<option value="入門級（A1）">入門級（A1）</option>
+<option value="初級（A2）">初級（A2）</option>
+<option value="中級（B1）">中級（B1）</option>
+<option value="中高級（B2）">中高級（B2）</option>
+<option value="高級（C1）">高級（C1）</option>
+</select>
+
+<label for="length">三、文章長度</label>
+<select id="length">
+<option value="保留原文長度">保留原文長度</option>
+<option value="縮短為原文約一半">縮短為原文約一半</option>
+<option value="改寫為約300字">約300字</option>
+<option value="改寫為約500字">約500字</option>
+<option value="改寫為約800字">約800字</option>
+</select>
+
+<label for="style">四、改寫方式</label>
+<select id="style">
+<option value="簡化句型與詞彙，保留主要內容">簡化句型與詞彙</option>
+<option value="保留重要詞彙，增加上下文提示">保留重要詞彙並增加語境提示</option>
+<option value="調整段落結構，使文章更容易理解">調整段落結構</option>
+<option value="改寫為自然且符合目標程度的華語">自然華語改寫</option>
+<option value="提供原文與改寫文的對照">原文與改寫文對照</option>
+</select>
+
+<label for="extra">五、其他教學需求（選填）</label>
+<textarea id="extra" style="min-height:90px" placeholder="例如：保留文化內容、標示生詞、加入閱讀理解問題……"></textarea>
+
+<button onclick="generatePrompt()">產生改寫提示詞</button>
+<button onclick="copyResult()" style="background:#638b78;">複製提示詞</button>
+
+<label>六、生成結果</label>
+<div id="result">按下「產生改寫提示詞」後，內容會顯示在這裡。</div>
+
+<p class="note">本工具產生 AI 提示詞，請將提示詞複製到 AI 工具中執行文章改寫。</p>
+</div>
+
+<script>
+function generatePrompt() {
+  const article = document.getElementById("article").value.trim();
+  const level = document.getElementById("level").value;
+  const length = document.getElementById("length").value;
+  const style = document.getElementById("style").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!article) {
+    alert("請先輸入原始文章！");
+    return;
+  }
+
+  const prompt = `你是一位專業的華語教師與教材編輯，請協助將以下文章調整為適合指定程度學習者的閱讀教材。
+
+【學生程度】
+${level}
+
+【文章長度】
+${length}
+
+【改寫方式】
+${style}
+
+【其他教學需求】
+${extra || "無"}
+
+【原始文章】
+${article}
+
+【執行要求】
+1. 保留原文的核心主旨與重要資訊。
+2. 調整詞彙、句型及語法難度，使其符合指定程度。
+3. 避免不自然或過度簡化的表達。
+4. 不要任意增加原文沒有的事實。
+5. 輸出改寫後的完整文章。
+6. 最後簡要說明主要改寫策略，並列出適合此程度的教學重點。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+async function copyResult() {
+  const text = document.getElementById("result").textContent;
+  if (!text || text.startsWith("按下")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("提示詞已複製！");
+  } catch (error) {
+    alert("複製失敗，請手動選取文字複製。");
+  }
+}
+</script>
+</body>
+</html>
