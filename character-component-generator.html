@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>漢字部件與易混淆字教學工具</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px 16px;
+  font-family: Arial, "Noto Sans TC", sans-serif;
+  background: #f3f5fa;
+  color: #263247;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.06);
+}
+h1 { color: #344d78; }
+p { color: #68758a; line-height: 1.7; }
+label {
+  display: block;
+  font-weight: bold;
+  margin: 20px 0 8px;
+}
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd4e0;
+  border-radius: 8px;
+  font-size: 15px;
+}
+textarea { min-height: 130px; }
+button {
+  margin: 20px 8px 0 0;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #496b9d;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #34547f; }
+#result {
+  margin-top: 20px;
+  padding: 18px;
+  min-height: 150px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  background: #f4f7fb;
+  border-radius: 8px;
+  border: 1px solid #dce4ef;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>漢字部件與易混淆字教學工具</h1>
+<p>分析漢字結構、部件及相似字形，協助華語教師設計漢字辨識與書寫教學活動。</p>
+
+<label>一、分析模式</label>
+<select id="mode">
+<option>漢字部件與結構分析</option>
+<option>易混淆字比較</option>
+<option>形近字辨識</option>
+<option>偏旁與部首教學</option>
+<option>綜合漢字教學設計</option>
+</select>
+
+<label>二、漢字或比較字詞</label>
+<textarea id="characters" placeholder="例如：請輸入「晴、睛、情、清」，或輸入單一漢字「好」。"></textarea>
+
+<label>三、學生程度</label>
+<select id="level">
+<option>入門級（A1）</option>
+<option>初級（A2）</option>
+<option>中級（B1）</option>
+<option>中高級（B2）</option>
+<option>高級（C1）</option>
+</select>
+
+<label>四、教學重點</label>
+<select id="focus">
+<option>字形結構與部件</option>
+<option>字義與詞義辨析</option>
+<option>形近字比較</option>
+<option>讀音與聲調辨識</option>
+<option>書寫與記憶策略</option>
+<option>綜合教學</option>
+</select>
+
+<label>五、其他教學需求（選填）</label>
+<textarea id="extra" placeholder="例如：加入漢字拼音、英文解釋、例詞、辨字測驗及課堂活動……"></textarea>
+
+<button onclick="generate()">產生漢字教學提示詞</button>
+<button onclick="copyResult()" style="background:#638b78;">複製提示詞</button>
+
+<h2>六、生成結果</h2>
+<div id="result">請輸入漢字，再按產生提示詞。</div>
+
+</div>
+
+<script>
+function generate() {
+  const mode = document.getElementById("mode").value;
+  const characters = document.getElementById("characters").value.trim();
+  const level = document.getElementById("level").value;
+  const focus = document.getElementById("focus").value;
+  const extra = document.getElementById("extra").value.trim();
+
+  if (!characters) {
+    alert("請輸入至少一個漢字！");
+    return;
+  }
+
+  const prompt = `你是一位專業的華語教師、漢字教學專家與文字學研究者。
+
+請針對以下漢字設計一份適合華語課堂使用的漢字教學教材。
+
+【分析模式】
+${mode}
+
+【漢字或比較字詞】
+${characters}
+
+【學生程度】
+${level}
+
+【教學重點】
+${focus}
+
+【其他需求】
+${extra || "無"}
+
+請依照以下架構分析與設計：
+
+一、漢字基本資料
+- 漢字
+- 漢語拼音與聲調
+- 基本字義
+- 常見詞語
+
+二、漢字結構分析
+- 字形結構
+- 可辨識的部件
+- 部首資訊
+- 部件在字中的位置與功能
+
+三、字義與讀音分析
+- 常見詞義
+- 相關詞語
+- 使用情境
+- 常見讀音問題
+
+四、易混淆字比較
+- 相似字的字形差異
+- 部件差異
+- 意義差異
+- 讀音差異
+- 使用例句
+
+五、教學例句
+- 提供符合學生程度的例句
+- 附漢語拼音
+- 附英文解釋
+
+六、漢字辨識練習
+- 選擇題
+- 填空題
+- 字詞配對
+- 造句練習
+
+七、課堂教學活動
+- 教學目標
+- 活動步驟
+- 學生練習方式
+- 學習成果檢核
+
+【重要原則】
+1. 不確定的字源或造字理據不得自行編造。
+2. 區分現代漢字結構與歷史字源。
+3. 不要將所有部件都直接視為表意或表音部件。
+4. 使用正確的繁體中文與漢語拼音。
+5. 內容難度須符合學生程度。
+6. 以表格呈現比較結果，方便教師使用。
+
+請以繁體中文完成教材，專業術語可附英文說明。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+async function copyResult() {
+  const text = document.getElementById("result").textContent;
+  if (text.startsWith("請輸入漢字")) {
+    alert("請先產生提示詞！");
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    alert("提示詞已複製！");
+  } catch (e) {
+    alert("複製失敗，請手動選取文字複製。");
+  }
+}
+</script>
+</body>
+</html>
