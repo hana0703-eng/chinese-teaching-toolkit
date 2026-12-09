@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>華語教材程度比對工具</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f5f9;
+  margin: 0;
+  padding: 30px 20px;
+  color: #263445;
+}
+.container {
+  max-width: 850px;
+  margin: auto;
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+}
+h1 { color: #315f85; }
+label {
+  display: block;
+  margin-top: 22px;
+  font-weight: bold;
+}
+textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px;
+  margin-top: 9px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 16px;
+}
+textarea { min-height: 150px; }
+button {
+  background: #315f85;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  margin: 18px 8px 0 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:hover { background: #244766; }
+#result {
+  white-space: pre-wrap;
+  background: #f3f5f9;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  min-height: 80px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>華語教材程度比對工具</h1>
+<p>分析教材內容，檢視生詞、語法與學生程度的適切性。</p>
+
+<label>教材內容</label>
+<textarea id="material" placeholder="請貼上華語教材內容、生詞或課文……"></textarea>
+
+<label>學生程度</label>
+<select id="level">
+<option>初級</option>
+<option>中級</option>
+<option>高級</option>
+</select>
+
+<label>分析重點</label>
+<select id="focus">
+<option>生詞難度</option>
+<option>語法難度</option>
+<option>整體教材適切性</option>
+<option>生詞與語法綜合分析</option>
+</select>
+
+<button onclick="generate()">產生分析提示詞</button>
+<button onclick="copyResult()">複製提示詞</button>
+
+<h2>分析提示詞</h2>
+<div id="result">分析提示詞將顯示於此。</div>
+</div>
+
+<script>
+function generate() {
+  const material = document.getElementById("material").value.trim();
+  const level = document.getElementById("level").value;
+  const focus = document.getElementById("focus").value;
+
+  if (!material) {
+    alert("請先輸入教材內容！");
+    return;
+  }
+
+  const prompt = `你是一位專業的華語教學與教材分析專家。
+
+請分析以下教材內容。
+
+【學生程度】
+${level}
+
+【分析重點】
+${focus}
+
+【教材內容】
+${material}
+
+請依照以下架構分析：
+
+一、教材內容概述
+二、生詞難度分析
+三、語法難度分析
+四、教材與學生程度的適切性
+五、可能造成學生理解困難的部分
+六、具體調整與教學建議
+
+請使用清楚的繁體中文，並以表格及具體例句呈現分析結果。對於教材中沒有提供的資訊，請明確標示，不要自行推測。`;
+
+  document.getElementById("result").textContent = prompt;
+}
+
+function copyResult() {
+  const text = document.getElementById("result").textContent;
+  if (text === "分析提示詞將顯示於此。") {
+    alert("請先產生分析提示詞！");
+    return;
+  }
+  navigator.clipboard.writeText(text)
+    .then(() => alert("提示詞已複製！"))
+    .catch(() => alert("複製失敗，請手動選取文字複製。"));
+}
+</script>
+</body>
+</html>
